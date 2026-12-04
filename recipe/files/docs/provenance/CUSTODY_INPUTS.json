@@ -2,8 +2,8 @@
   "schema": "kitforge.custody_inputs.v1",
   "slug": "otelcol",
   "repo": "https://github.com/open-telemetry/opentelemetry-collector-releases",
-  "ref": "v0.165.0",
-  "commit": "b9425f263115f328bc3bd4e65b825101b499f144",
+  "ref": "v0.166.0",
+  "commit": "d104c3ca0d4086782b1fc6a23c34df1fe6cc2497",
   "edition": "CE",
   "ce_audit": {
     "ce_only": true,

@@ -1,30 +1,30 @@
-# Provenance — OpenTelemetry Collector (`v0.165.0-CE-ubuntu24.04-r3`)
+# Provenance — OpenTelemetry Collector (`v0.166.0-CE-ubuntu24.04-r1`)
 
 Every item below is copied from a record in this archive; the record is named in brackets.
 
 ## Source
 
 - Upstream repository: https://github.com/open-telemetry/opentelemetry-collector-releases
-- Revision built: `v0.165.0` (commit `b9425f263115f328bc3bd4e65b825101b499f144`)
-- Source tree: `b557a9d720177cf7dddb0127a892960b854e2363a6898f4213f1e2f61f20e0b8` over 181 files [`docs/provenance/SOURCE_TREE_HASH.json`]
+- Revision built: `v0.166.0` (commit `d104c3ca0d4086782b1fc6a23c34df1fe6cc2497`)
+- Source tree: `9c00ea1bf4b5b5d763fe8bd9417373178f8989ff54ed79553482de23d1321e46` over 185 files [`docs/provenance/SOURCE_TREE_HASH.json`]
 - Community Edition only: enterprise code is removed or refused before the build (CE audit at acquire).
 
 ## Build
 
 - Method: `source-rebuild-go`; base image `scratch + a chiselled Ubuntu 24.04 runtime (vendored/chisel/slices.txt, packages.tsv)`
 - Compiled with `--network=none` from vendored source, dependencies and base images; BuildKit pinned to `moby/buildkit:v0.31.2` (shipped in `toolchain/`).
-- SOURCE_DATE_EPOCH: `1795161176` [`SOURCE_DATE_EPOCH.txt`]
+- SOURCE_DATE_EPOCH: `1796330114` [`SOURCE_DATE_EPOCH.txt`]
 - Frozen inputs: [`docs/provenance/FREEZE_MANIFEST.json`], build recipe: [`docs/provenance/BUILD_RECIPE.json`].
 
 ## Output
 
-- Published image: `readystack/otelcol:v0.165.0-CE-ubuntu24.04-r3` — index digest `sha256:ba73b28251588975942fdc07d13ed79c046c4e43a30d4244a8087458c5a1604f` [`docs/provenance/LOCKED_DIGEST.txt`]
-- linux/amd64 image digest `sha256:c1d25f30f0f551220ae488008fdc7284f16a56dc427211d6c11bf7664890f48a` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
+- Published image: `readystack/otelcol:v0.166.0-CE-ubuntu24.04-r1` — index digest `sha256:3c48be9df08dff8f2ce155a6ac440f4b49cc0081e3f0eeea03a55d9839419c17` [`docs/provenance/LOCKED_DIGEST.txt`]
+- linux/amd64 image digest `sha256:0b01cd7d5588a08dd8179800c7e73419b84f1ce687b3c408f289ea5b70f7cf2b` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
 
 ## Attestations and signature
 
 - SBOM + SLSA provenance attached to the image: attached: an SPDX SBOM and SLSA v1 provenance [`docs/provenance/SCOUT_VERDICT.json`]
-- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/otelcol:v0.165.0-CE-ubuntu24.04-r3`
+- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/otelcol:v0.166.0-CE-ubuntu24.04-r1`
 
 ## Pinned inputs, and why
 
@@ -32,5 +32,5 @@ Every item below is copied from a record in this archive; the record is named in
 
 ## Build trail
 
-- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-otelcol-v0.165.0-CE-ubuntu24.04-r3.trail.json`, published beside this archive and signed with the release key (`ReadyStack-otelcol-v0.165.0-CE-ubuntu24.04-r3.trail.json.sigstore`), and readable at https://readystack.dev/products/otelcol/trail/v0.165.0-CE-ubuntu24.04-r3.
+- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-otelcol-v0.166.0-CE-ubuntu24.04-r1.trail.json`, published beside this archive and signed with the release key (`ReadyStack-otelcol-v0.166.0-CE-ubuntu24.04-r1.trail.json.sigstore`), and readable at https://readystack.dev/products/otelcol/trail/v0.166.0-CE-ubuntu24.04-r1.
 

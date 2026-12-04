@@ -4,7 +4,7 @@
 FROM golang:1.26.11-bookworm@sha256:dc40a13b61304647ed7e5d581d246b86413dfc29d63c6d018310feb93cd98fc0 AS govendor
 RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates curl gnupg make && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
-RUN git clone --depth 1 --branch v0.165.0 -q https://github.com/open-telemetry/opentelemetry-collector-releases . && test "$(git rev-parse HEAD)" = b9425f263115f328bc3bd4e65b825101b499f144
+RUN git clone --depth 1 --branch v0.166.0 -q https://github.com/open-telemetry/opentelemetry-collector-releases . && test "$(git rev-parse HEAD)" = d104c3ca0d4086782b1fc6a23c34df1fe6cc2497
 RUN make ocb && \
     ./scripts/build.sh -d otelcol -s true -b "$HOME/bin/ocb" && \
     test -s distributions/otelcol/_build/go.mod && test -s distributions/otelcol/_build/main.go
@@ -13,7 +13,7 @@ RUN cd distributions/otelcol/_build && floor() { e=$(mktemp); cur=$(go list -mod
     go mod tidy -e && go mod vendor
 RUN rm -f go.work go.work.sum && rm -rf .git node_modules
 # chiselled runtime (runtime_base): the files the slices need, cut from Ubuntu's own .debs by Canonical's chisel
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS chiselcut
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS chiselcut
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl file zstd && rm -rf /var/lib/apt/lists/*
 RUN curl -fsSL -o /tmp/chisel.tgz https://github.com/canonical/chisel/releases/download/v1.5.1/chisel_v1.5.1_linux_amd64.tar.gz && \
